@@ -44,16 +44,13 @@ A healthy ant changes state by the following simple rules:
 * If it has acquired food, it returns home.
 
 
-There are circumstances in which ants do not behave this way; in some cases these faulty nodes jeopardize the goals of the colony. This is often the case in distributed systems, and analyzing these concerns is what people mean when they talk about ``security."
-
-
-How does this behavior aggregate to form concentrated highways of ants (new global state) toward rich food sources? 
+There are circumstances in which ants do not behave this way; in some cases these faulty nodes jeopardize the goals of the colony. This is often the case in distributed systems, and analyzing these concerns is what people mean when they talk about [security](security).  
 
 ## From local to global state / consensus mechanisms
 
+How does the behavior of the nodes aggregate to form concentrated highways of ants (new global state) toward rich food sources? 
 
 A sketch: as ants wander away from home, there is some small but significant chance that one of their number will stumble on a new food source (e.g. carcass, discarded candy). When this happens, the ant heads home with its prize, leaving behind a FOOD scent trail from the food source to the hive. As the ant gets closer to the hive, the trail it leaves behind is more likely to be encountered by fellow hunters. In the absence of stronger signals, these ants will follow this FOOD trail to its source, acquire food, _and return home along the same trail, strengthening its scent_. The richer the new food source in comparison to others, the more likely it is that more ants will follow this trail, thereby reinforcing it. As the food source becomes depleted, returning ants will reinforce the trail less and less, until it fades away entirely and the organized effort is dispersed. 
 
-(Similar scent-based models explain how ants organize care for eggs, construction of the colony's home, and preparation for winter.)
+What does the above sketch actually **prove**?
 
-Which part of this process is the mechanism that causes these emergent aggregate behaviors?
