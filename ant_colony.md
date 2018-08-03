@@ -26,17 +26,24 @@ A food-hunter ant's state is described by:
 
 ## Scent trails / local state
 
-The ants change state by the following simple rules:
-* If the ant has not yet acquired food, and it has not found food:
-    - If there is a strong scent of food in a particular direction, there is a correspondingly strong likelihood the ant moves in that direction.
-    - Otherwise, step at random.
-* If the ant has not yet acquired food, and it finds food:
-    - acquires food
-    - activates its food scent trail production mechanism (in proportion to how much food it found).
-* If the ant has acquired food, it returns home.
+The ants communicate with one another by depositing scent-trails. In this example, an ant can
+* leave a FOOD scent-trail in varying strengths. 
 
 ## Organized behavior / global state
 
-Once an individual hunter has found a significant food source, an ant colony will reliably deploy a stream of hunters to bring the food back home. This indicates a change in global state (it is a good exercise to consider: what are the states that model the colony as a whole, and how have they changed?), in the sense that ants that were previously hunting without purpose are now mining a particular resource.
+The ants change state by the following simple rules:
+* If an ant has not acquired food:
+    - If there is a strong scent of food in a given direction, there is a correspondingly strong likelihood the ant moves in that direction.
+    - Otherwise, explore at random.
+* If an ant has not acquired food, and it finds food:
+    - it acquires food
+    - it activates its FOOD scent trail production mechanism (in proportion to how much food it found).
+* If the ant has acquired food, it returns home.
+
+# How does this behavior aggregate to form concentrated highways of ants toward rich food sources? 
+
+A sketch: as ants wander away from home, there is some small but significant chance that one of their number will stumble on a new food source (e.g. carcass, discarded candy). When this happens, the ant heads home with its prize, leaving behind a FOOD scent trail from the food source to the hive. As the ant gets closer to the hive, the trail it leaves behind is more likely to be encountered by fellow hunters. In the absence of stronger signals, these ants will follow this FOOD trail to its source, acquire food, _and return home along the same trail, strengthening its scent_. The richer the new food source in comparison to others, the more likely it is that more ants will follow this trail, thereby reinforcing it. As the food source becomes depleted, returning ants will reinforce the trail less and less, until it fades away entirely and the organized effort is dispersed. 
+
 
 ## From local to global state / consensus mechanisms
+
