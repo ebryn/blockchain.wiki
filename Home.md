@@ -3,7 +3,7 @@
 A _distributed system_ is a collection of finite state machines acting in concert by message-passing to achieve a computational goal.
 
 Examples that fit this description include: 
-* US economy
+* [US economy](economy)
 * human brain 
 * [ant colony](ant_colony)
 
