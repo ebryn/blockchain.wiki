@@ -1,6 +1,6 @@
 # Ant colony as distributed system
 
-In an ant colony, the individual
+In an ant colony, the > state machines
 
 
 ## Ants / nodes
