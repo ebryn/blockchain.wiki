@@ -8,3 +8,4 @@ Examples that fit this description include:
 * [ant colony](ant_colony)
 
 The diversity of difficulty (economics, neuroscience, sociobiology) represented by this definition is worth noting.
+
