@@ -27,23 +27,16 @@ A food-hunter ant's state is described by:
 ## Scent trails / local state
 
 The ants change state by the following simple rules:
-* If the ant has not yet acquired food:
-- If there is a strong scent of food in a particular direction, there is a correspondingly strong likelihood the ant moves in that direction.
-- Otherwise, step at random.
-* If the ant has not yet acquired food, and it finds food, it:
- - acquires food
- - activates its food scent trail production mechanism (in proportion to how much food it found).
-* If the ant has acquired food, it returns to the nest.
-
-
-
-
-As other ants cross its scent trail, they will incorporate the scent trail's information. If they're not doing something else (dictated maybe by a stronger scent trail they may have crossed) they respond with FOLLOW. If there is more food at the end of the trail, they will also perform the grab-food-go response, thereby strengthening the scent trail. In a short time, there may be thousands of ants bringing food home from an abundant food source. On the other hand, when the food is gone, the ants will slowly GO HOME as the food scent trail becomes too weak to override that behavior.
-
-The information a single ant carries at any point in time is called its \textbf{local state}, and the responses/actions it can take within the system are called \textbf{local actions}.
+* If the ant has not yet acquired food, and it has not found food:
+    - If there is a strong scent of food in a particular direction, there is a correspondingly strong likelihood the ant moves in that direction.
+    - Otherwise, step at random.
+* If the ant has not yet acquired food, and it finds food:
+    - acquires food
+    - activates its food scent trail production mechanism (in proportion to how much food it found).
+* If the ant has acquired food, it returns home.
 
 ## Organized behavior / global state
 
-
+Once an individual hunter has found a significant food source, an ant colony will reliably deploy a stream of hunters to bring the food back home. This indicates a change in global state (it is a good exercise to consider: what are the states that model the colony as a whole, and how have they changed?), in the sense that ants that were previously hunting without purpose are now mining a particular resource.
 
 ## From local to global state / consensus mechanisms
