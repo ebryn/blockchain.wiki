@@ -52,5 +52,5 @@ How does the behavior of the nodes aggregate to form concentrated highways of an
 
 A sketch: as ants wander away from home, there is some small but significant chance that one of their number will stumble on a new food source (e.g. carcass, discarded candy). When this happens, the ant heads home with its prize, leaving behind a FOOD scent trail from the food source to the hive. As the ant gets closer to the hive, the trail it leaves behind is more likely to be encountered by fellow hunters. In the absence of stronger signals, these ants will follow this FOOD trail to its source, acquire food, _and return home along the same trail, strengthening its scent_. The richer the new food source in comparison to others, the more likely it is that more ants will follow this trail, thereby reinforcing it. As the food source becomes depleted, returning ants will reinforce the trail less and less, until it fades away entirely and the organized effort is dispersed. 
 
-What does the above sketch actually **prove**?
+Food for thought: What does the above sketch actually **prove** about how the colony will behave? How can this consensus mechanism be manipulated?
 
