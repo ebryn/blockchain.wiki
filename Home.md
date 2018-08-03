@@ -9,4 +9,7 @@ Examples that fit this description include:
 
 The diversity of difficulty (economics, neuroscience, sociobiology) represented by this definition is worth noting.
 
+## Bitcoin
+
+
 
