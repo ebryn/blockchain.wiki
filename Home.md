@@ -7,4 +7,4 @@ Examples that fit this description include:
 * human brain 
 * [ant colony](ant_colony)
 
-A general study of systems  diversity of difficulty represented by this definition is worth noting.
+The diversity of difficulty (economics, neuroscience, sociobiology) represented by this definition is worth noting.
