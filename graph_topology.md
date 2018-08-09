@@ -1,0 +1,1 @@
+A graph is said to _have topology_ if there exists two nodes that have more than one path between them.
