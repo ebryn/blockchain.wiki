@@ -4,13 +4,18 @@ A _distributed system_ is a collection of finite state machines acting in concer
 
 Examples that fit this description include: 
 * networks of computers 
-* [physical currency](economics)
+* [physical currency](economy)
+* the CPU in a single computer
 * human brain
 * [ant colony](ant_colony)
 
-The diversity of difficulty (economics, neuroscience, sociobiology) represented by this definition is worth noting.
 
-## Bitcoin
+The diversity of difficulty represented by this definition is worth noting: computer networking, economics, CPU design, neuroscience, and sociobiology are the study of particular kinds of distributed systems. 
 
+The definition of distributed systems is also inherently **compositional**: a finite group of interacting State machines is itself a state machine. In other words, interacting distributed systems are themselves a distributed system. 
 
+An example: an ant is a distributed system in which ant-organs pass messages to one another in various forms (electrical signals between nerves and muscles, chemical signals between organs and brain, etc). An ant colony is a distributed system in which ants pass messages to one another in the form of chemicals called scent trails. The fact that distributed systems are compositional means that an ant colony is also a distributed system in which ant-organs pass messages to one another using electrical signals, chemical signals, and scent trails. 
 
+This implies that the many phenomenona of interest will have multiple representations as a distributed system. The choice comes down to: what do we consider the irreducible components of the system? 
+
+### Blockchain technologies seek to use distributed computing paradigms--in the networked computers sense---to create another kind of distributed computing technology---currencies with adjustable incentive structures.
