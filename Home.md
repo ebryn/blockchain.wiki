@@ -18,4 +18,4 @@ An example: an ant is a distributed system in which ant-organs pass messages to 
 
 This implies that the many phenomenona of interest will have multiple representations as a distributed system. The choice comes down to: what do we consider the irreducible components of the system? 
 
-### Blockchain technologies seek to use distributed computing paradigms--in the networked computers sense---to create another kind of distributed computing technology---currencies with adjustable incentive structures.
+### Blockchain technologies seek to use distributed computing paradigms--ie, a distributed system of networked computers---to create another kind of distributed system---currencies with adjustable incentive structures.
