@@ -20,7 +20,9 @@ Bitcoin's consensus mechanism relies on the existence of a hash function H that:
 With such a function, it is possible to create decentralized system of block creation, by allowing any user to propose a new block that:
 * is backward-consistent and self-consistent (see above)
 * satisfies an arbitrary and unlikely constraint: the value 
+
 `H(previous block, proposed block, guessing number)` 
+
 is less than D (where D is chosen to be small enough so that this outcome is highly unlikely to occur).
 
 When a user finds a guessing number that makes their block valid, they announce the new block, along with the valid guessing number, to the network. How does this solve the problem?
