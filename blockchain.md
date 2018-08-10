@@ -16,9 +16,12 @@ Bitcoin's consensus mechanism relies on the existence of a hash function H that:
 * transforms a string of arbitrary length into a 256-bit string
 * is easy to compute
 * is impossible to predict (small changes in input create drastic changes in output).
-With such a function, it is possible to create decentralized system of block creation, by allowing any user to propose a new block, provided the new block:
+
+With such a function, it is possible to create decentralized system of block creation, by allowing any user to propose a new block that:
 * is backward-consistent and self-consistent (see above)
-* satisfies an arbitrary and unlikely constraint: the value H(previous block, proposed block, guessing number) is smaller than D (where D is chosen to be small enough so that even with modern computing power this outcome is unlikely to occur).
+* satisfies an arbitrary and unlikely constraint: the value 
+> H(previous block, proposed block, guessing number) 
+is smaller than D (where D is chosen to be small enough so that even with modern computing power this outcome is unlikely to occur).
 
 When a user finds a guessing number that makes their block valid, they announce the new block, along with the valid guessing number, to the network. How does this solve the problem?
 * Because the function H changes drastically with small changes to its input, the hash value for the same proposed block will change dramatically when the guessing number is changed. 
