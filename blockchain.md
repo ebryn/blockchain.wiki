@@ -22,7 +22,10 @@ With such a function, it is possible to create decentralized system of block cre
 * satisfies an arbitrary and unlikely constraint: the value `H(previous block, proposed block, guessing number)` is less than D (where D is chosen to be small enough so that this outcome is highly unlikely to occur).
 
 When a user finds a guessing number that makes their block valid, they announce the new block, along with the valid guessing number, to the network. How does this solve the problem?
-* Because the function H changes drastically with small changes to its input, the hash value for the same proposed block will change dramatically when the guessing number is changed. 
-* Because H is impossible to predict and essentially random, users attempting to propose the next block must expend significant computing power trying different guessing numbers until a valid one is found. This also implies that it is highly unlikely for two nodes to propose valid blocks at the same time.
+* Because the function H changes drastically with small changes to its input, the hash value for the same proposed block will change dramatically when the guessing number is changed.
+* Because D was chosen to be small enough, most guessing numbers will not produce valid blocks.
+* Because H is impossible to predict and essentially random, users attempting to propose the next block must expend significant computing power trying different guessing numbers until a valid one is found.
 
 ## How does this generate agreement across the network?
+
+Suppose for a moment that the network is in agreement up to block #10. How is block #11 generated? Various users across the network are announcing transactions. Any participant in the network is free to bundle up any valid (backward- and self-consistent) group of transactions and begin searching for guessing numbers that will validate their new block.
