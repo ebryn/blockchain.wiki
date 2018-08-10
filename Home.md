@@ -1,6 +1,6 @@
 # Distributed systems
 
-A _distributed system_ is a collection of finite state machines acting in concert by message-passing to achieve a computational goal.
+A _distributed system_ is a collection of [finite state machines](finite_state_machine) acting in concert by message-passing to achieve a computational goal.
 
 Examples that fit this description include: 
 * networks of computers 
