@@ -6,7 +6,7 @@ The goal of a blockchain is to create a consistent ordering of events across the
 
 In order for a blockchain to enable a digital currency to function, block creation must be **consistent**: 
 * new blocks cannot contain messages that are in conflict with messages in previous blocks. If "Avery transferred bitcoin #113 to Bei" is included in block #10, then block #11 cannot include the transaction "Avery transferred bitcoin #113 to Choti." 
-* new blocks cannot contain messages that conflict with messages within that same block. Again, if "Avery transferred bitcoin #113 to Bei" is included in block #10, then block #11 cannot include the transaction "Avery transferred bitcoin #113 to Choti." 
+* new blocks cannot contain messages that conflict with messages within that same block. Again, if "Avery transferred bitcoin #113 to Bei" is included in block #10, then block #10 cannot also include the transaction "Avery transferred bitcoin #113 to Choti." 
 
 In order for blockchain to enable a digital currency to be decentralized, block creation must not rely on a central authority. 
 
