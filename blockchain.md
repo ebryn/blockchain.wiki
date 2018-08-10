@@ -23,5 +23,6 @@ With such a function, it is possible to create decentralized system of block cre
 
 When a user finds a guessing number that makes their block valid, they announce the new block, along with the valid guessing number, to the network. How does this solve the problem?
 * Because the function H changes drastically with small changes to its input, the hash value for the same proposed block will change dramatically when the guessing number is changed. 
-* Because H is impossible to predict and essentially random, users attempting to propose the next block must expend significant computing power trying different guessing numbers until a valid one is found
-* 
+* Because H is impossible to predict and essentially random, users attempting to propose the next block must expend significant computing power trying different guessing numbers until a valid one is found. This also implies that it is highly unlikely for two nodes to propose valid blocks at the same time.
+
+## How does this generate agreement across the network?
