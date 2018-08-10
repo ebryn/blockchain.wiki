@@ -27,5 +27,3 @@ When a user finds a guessing number that makes their block valid, they announce 
 * Because H is impossible to predict and essentially random, users attempting to propose the next block must expend significant computing power trying different guessing numbers until a valid one is found.
 
 ## How does this generate agreement across the network?
-
-Suppose for a moment that the network is in agreement up to block #10. How is block #11 generated? Various users across the network are announcing transactions. Any participant in the network is free to bundle up any valid (backward- and self-consistent) group of transactions and begin searching for guessing numbers that will validate their new block.
