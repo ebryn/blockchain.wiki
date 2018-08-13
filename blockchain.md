@@ -24,12 +24,13 @@ With such a function, it is possible to create decentralized system of block cre
 In other words, if a node wants to create a new block, that node must collect a group of valid transactions, and begin searching for a guessing number that makes H(previous block, current block, guessing number) small enough. Because the previous block is fixed, and changes to the current block are limited, the fastest strategy for finding a valid block is to:
 1. collect a group of valid transactions
 1. compute the hash value H(previous, current, N)
-1. if the hash value is small, announce the triple (previous, current, guessing number) valid block
+1. if the hash value is small, announce the triple (previous, current, guessing number) as a valid block
 1. otherwise, set N = N+1 and return to step 2.
 
-When a user finds a guessing number that makes their block valid, they announce the new block, along with the valid guessing number, to the network. How does this solve the problem?
-* Because the function H changes drastically with small changes to its input, the hash value for the same proposed block will change dramatically when the guessing number is changed.
-* Because D was chosen to be small enough, most guessing numbers will not produce valid blocks.
-* Because H is impossible to predict and essentially random, users attempting to propose the next block must expend significant computing power trying different guessing numbers until a valid one is found.
+## How does this generate agreement on blocks across the network?
 
-## How does this generate agreement across the network?
+
+
+
+
+
