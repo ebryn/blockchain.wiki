@@ -19,7 +19,7 @@ Bitcoin's consensus mechanism for block creation relies on the existence of a sp
 
 With such a function, it is possible to create decentralized system of block creation. In the bitcoin protocol, any user can propose a new block. Nodes in the network only accept new blocks that:
 * are backward-consistent and self-consistent (see above)
-* satisfy the following arbitrary and very unlikely to occur constraint: the hash value of "(previous block, proposed block, guessing number)" must be very very small. 
+* satisfy the following arbitrary and very unlikely to occur constraint: the hash value of "(previous block, proposed block, guessing number)" must be very very small---how small it must be is an adjustable parameter, which determines a parameter called the "difficulty".
 
 In other words, if a node wants to create a new block, that node must collect a group of valid transactions, and begin searching for a guessing number that makes H(previous block, current block, guessing number) small enough. Because the previous block is fixed, and changes to the current block are limited, the fastest strategy for finding a valid block is to:
 1. collect a group of valid transactions
@@ -27,10 +27,9 @@ In other words, if a node wants to create a new block, that node must collect a 
 1. if the hash value is small, announce the triple (previous, current, guessing number) as a valid block
 1. otherwise, set N = N+1 and return to step 2.
 
-## How does this generate agreement on blocks across the network?
+## How does this protocol generate agreement on blocks across the network?
 
+# Timing
 
-
-
-
+The more difficult block creation is, the less likely it is that any one node will stumble across a guessing number that makes their new block valid. This means that it is even more unlikely that two nodes will be able to find valid blocks at the same time. If the space between discovery of valid blocks is big enough, then we can expect (in the sense of probability theory) that each new block will have enough time to spread across the network before a possibly incompatible competing block will be validated.
 
