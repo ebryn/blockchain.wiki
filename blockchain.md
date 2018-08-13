@@ -27,9 +27,18 @@ In other words, if a node wants to create a new block, that node must collect a 
 1. if the hash value is small, announce the triple (previous, current, guessing number) as a valid block
 1. otherwise, set N = N+1 and return to step 2.
 
+Deciding 
+
 ## How does this protocol generate agreement on blocks across the network?
 
 # Timing
 
-The more difficult block creation is, the less likely it is that any one node will stumble across a guessing number that makes their new block valid. This means that it is even more unlikely that two nodes will be able to find valid blocks at the same time. If the space between discovery of valid blocks is big enough, then we can expect (in the sense of probability theory) that each new block will have enough time to spread across the network before a possibly incompatible competing block will be validated.
+The more difficult block creation is, the less likely it is that any one node will stumble across a guessing number that makes their new block valid. This means that it is even more unlikely that two nodes will be able to find valid blocks at the same time. If the space between discovery of valid blocks is big enough, then we can expect (in the sense of probability theory) that each new block will have enough time to spread across the network before a possibly incompatible competing block will be validated. 
+
+# Stable history
+
+
+
+# Timing, again
+
 
