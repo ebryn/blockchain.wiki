@@ -18,18 +18,21 @@ Bitcoin's consensus mechanism for block creation relies on the existence of a sp
 * is impossible to predict (small changes in input create drastic changes in output).
 
 Let's call any function H with those properties our "hash function." The hash function enables the decentralization of block creation by being used to create an additional computational constraint that a block must satisfy in order to be valid: the value 
-`H(previous block, proposed block, guessing number)` 
+`H(current block, proposed block, guessing number)` 
 must be very very small.
 
-In the bitcoin protocol, any user can propose a new block. In order to do so, a  node following protocol will collect a group of valid transactions, and begin searching for a guessing number that makes `H(previous block, current block, guessing number)` small enough. Because the previous block is fixed, and changes to the current block are limited, the fastest strategy for finding a valid block is to:
+In the bitcoin protocol, any user can propose a new block. In order to do so, a  node following protocol will collect a group of valid transactions, and begin searching for a guessing number that makes `H(current block, proposed block, guessing number)` small enough. Because the current block is fixed, and changes to the proposed block are limited, the fastest strategy for finding a valid block is to:
 1. collect a group of valid transactions
-1. compute the hash value H(previous, current, 0)
-1. if the hash value is small, announce the triple (previous, current, guessing number) as a valid block
+1. compute the hash value H(current, proposed, 0)
+1. if the hash value is small, announce the triple (current block, proposed block, guessing number) as a valid block
 1. otherwise, increment the guessing number by one and repeat.
+
+If a valid block is announced before this node finds a guessing number to make their own proposed block valid, they should update their current block to the recently announced block, collect a group of valid transactions (possibly the same group as before if none of them were included / conflict with the current block), and begin trying guessing numbers.
+
 
 ### A node's beliefs
 
-Blocks are communicated across the network in the same way messages are: that means that a given node may receive information 
+TBD (Blocks are communicated across the network in the same way messages are: that means that a given node may receive information )
 
 ## How does this protocol generate agreement on blocks across the network?
 
