@@ -1,6 +1,6 @@
 # Blockchain
 
-## What is a blockchain, and how does it solve the [trouble with clocks](digital_currency)?
+## What is a blockchain, and how does it solve the [trouble with clocks](digital_currency#the-trouble-with-clocks)?
 
 The goal of a blockchain is to create a consistent ordering of events across the network. The basic idea is simple: every ten minutes, a group of messages is gathered together, given a name ("block number XXXXX"), and linked to the previous block. Messages that occur in earlier blocks are agreed to be earlier than messages which occur in later blocks. Messages in the same block are simultaneous. 
 
