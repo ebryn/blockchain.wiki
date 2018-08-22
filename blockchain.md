@@ -17,11 +17,12 @@ Bitcoin's consensus mechanism for block creation relies on the existence of a sp
 * is easy to compute
 * is impossible to predict (small changes in input create drastic changes in output).
 
-Let's call any function H with those properties our "hash function." The hash function enables the decentralization of block creation by being used to create verification puzzles. In the bitcoin protocol, any user can propose a new block. Nodes in the network only accept new blocks that:
-* are backward-consistent and self-consistent (see above)
-* satisfy the following arbitrary and very unlikely to occur constraint: the hash value of "(previous block, proposed block, guessing number)" must be very very small---how small it must be is an adjustable parameter, which determines a parameter called the "difficulty".
+Let's call any function H with those properties our "hash function." The hash function enables the decentralization of block creation by being used to create an additional computational constraint that a block must satisfy in order to be valid: the hash value of "(previous block, proposed block, guessing number)" must be very very small (just how small it should be is an adjustable parameter.)
 
-In other words, if a node wants to create a new block, that node must collect a group of valid transactions, and begin searching for a guessing number that makes H(previous block, current block, guessing number) small enough. Because the previous block is fixed, and changes to the current block are limited, the fastest strategy for finding a valid block is to:
+In the bitcoin protocol, any user can propose a new block. Nodes in the network following protocol will only accept new blocks that:
+* are backward-consistent and self-consistent (see above)
+* satisfy the hash constraint.
+If a node wants to create a new block, that node must collect a group of valid transactions, and begin searching for a guessing number that makes H(previous block, current block, guessing number) small enough. Because the previous block is fixed, and changes to the current block are limited, the fastest strategy for finding a valid block is to:
 1. collect a group of valid transactions
 1. compute the hash value H(previous, current, N)
 1. if the hash value is small, announce the triple (previous, current, guessing number) as a valid block
