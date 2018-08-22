@@ -12,12 +12,12 @@ In order for blockchain to enable a digital currency to be decentralized, block 
 
 ## Decentralized block creation, aka distributed consensus, aka proof-of-work
 
-Bitcoin's consensus mechanism for block creation relies on the existence of a special hash function H that:
-* transforms a string of arbitrary length into a unique 256-bit string
+Bitcoin's consensus mechanism for block creation relies on the existence of a special function H that:
+* transforms a string of arbitrary length into a (almost always) unique 256-bit string
 * is easy to compute
 * is impossible to predict (small changes in input create drastic changes in output).
 
-With such a function, it is possible to create decentralized system of block creation. In the bitcoin protocol, any user can propose a new block. Nodes in the network only accept new blocks that:
+Let's call any function H with those properties our "hash function." The hash function enables the decentralization of block creation by being used to create verification puzzles. In the bitcoin protocol, any user can propose a new block. Nodes in the network only accept new blocks that:
 * are backward-consistent and self-consistent (see above)
 * satisfy the following arbitrary and very unlikely to occur constraint: the hash value of "(previous block, proposed block, guessing number)" must be very very small---how small it must be is an adjustable parameter, which determines a parameter called the "difficulty".
 
