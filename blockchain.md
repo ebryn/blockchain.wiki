@@ -10,7 +10,7 @@ In order for a blockchain to enable a digital currency to function, block creati
 
 In order for blockchain to enable a digital currency to be decentralized, block creation itself must be decentralized. 
 
-## Decentralized block creation via proof-of-work
+### Decentralized block creation via proof-of-work
 
 Bitcoin's consensus mechanism for block creation relies on the existence of a special function H that:
 * transforms a string of arbitrary length into a (almost always) unique 256-bit string
@@ -32,19 +32,20 @@ while mining:
    update CURRENT BLOCK
 ```
 
-## Incentive to mine
+### Incentives to mine (create new blocks)
 
-Mining is an integral part of the bitcoin network, and it is computationally (and thus financially / energy) expensive. Miners are incentivized to do this work in two ways:
+Creating new blocks, or mining, is integral to the bitcoin network. It is also computationally difficult, and thus financially expensive. Miners are incentivized to do this work in two ways:
 1. In addition to recording valid transactions, each new block also creates a pre-determined number of bitcoin. The owner of these bitcoin is determined by the miner. 
-1. Each announced transaction is posted with a small bounty, essentially saying "whoever includes this transaction into a valid block gets XXXX bitcoin." Collectively, these rewards incentivize mining, and enable prioritization of transactions by price.
+1. Fees: each transaction is expected to include a small bounty, essentially saying "whoever includes this transaction into a valid block gets X bitcoin." Currently, each such transaction fee is around $0.5 US, but can be adjusted, which enables prioritization of transactions by price.
+
+One result of requiring new blocks to satisfy the hash-condition in order to be valid is that the right to create the next block of transactions is distributed randomly across the network according to the rule: the probability that a node X is "chosen" to create the next block is: `{computational power X has devoted to mining} / {computational power the entire network has devoted to mining}.`
 
 
-## Node belief
+### Node belief
+
+In the bitcoin network, nodes following protocol will accept the longest valid chain of blocks as the true / global state of the network.
 
 
-
-The result of all this complication (requiring new blocks to satisfy the hash-condition in order to be valid) essentially randomizes which nodes are given the right to create the next block of transactions: the probability that a node X is "chosen" to create the next block is: `{computational power X has devoted to mining} / {computational power the entire network has devoted to mining}.`
-
+## How do these components achieve global network consensus?
 
 
-## How does this protocol generate agreement?
