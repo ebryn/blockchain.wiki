@@ -27,23 +27,3 @@ In the bitcoin protocol, any user can propose a new block. In order to do so, a 
 1. if the hash value is small, announce the triple (current block, proposed block, guessing number) as a valid block
 1. otherwise, increment the guessing number by one and repeat.
 
-<--! If a valid block is announced before this node finds a guessing number to make their own proposed block valid, they should update their current block to the recently announced block, collect a group of valid transactions possibly the same group as before if none of them were included / conflict with the current block, and begin trying guessing numbers. -->
-
-
-### A node's beliefs
-
-TBD (Blocks are communicated across the network in the same way messages are: that means that a given node may receive information )
-
-## How does this protocol generate agreement on blocks across the network?
-
-### Timing
-
-The more difficult block creation is, the less likely it is that any one node will stumble across a guessing number that makes their new block valid. This means that it is even more unlikely that two nodes will be able to find valid blocks at the same time. If the space between discovery of valid blocks is big enough, then we can expect (in the sense of probability theory) that each new block will have enough time to spread across the network before a possibly incompatible competing block will be validated. 
-
-### Stable history
-
-
-
-### Timing, again
-
-
