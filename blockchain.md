@@ -19,11 +19,9 @@ Bitcoin's consensus mechanism for block creation relies on the existence of a sp
 
 Let's call any function H with those properties our "hash function." The hash function will act as a gatekeeper for new blocks: in the bitcoin protocol a new block of (consistent) transactions is only acceptable by the network if a number N is found so that the hash value `H(current block, proposed new block, N)` has a very rare property. It doesn't matter what the property is, only that it is easily verifiable, and that its unlikelihood can be adjusted to compensate for increasing computer power. In the bitcoin protocol, the hash value `H(current block, proposed new block, N)` is required to begin with a certain number of 0's (this is the same as asking for the hash value to be small). 
 
-
-In the bitcoin protocol, any node can announce a new block. In order to do so, a node will collect a group of valid transactions from among those being announced to the network, and begin searching for a number N that makes ```H(current block, proposed block, N)
-``` 
-small enough. Given our assumptions about H, the best strategy for creating a valid block is
-```while mining:
+Given our assumptions about H, the best strategy for creating a valid block is
+```
+while mining:
    PROPOSED BLOCK = list of consistent transactions
    N = 0
    while CURRENT BLOCK is the most recent valid block:
@@ -36,6 +34,9 @@ small enough. Given our assumptions about H, the best strategy for creating a va
 
 ## Incentive to mine
 
+Mining is an integral part of the bitcoin network, and it is computationally (and thus financially / energy) expensive. Miners are incentivized to do this work in two ways:
+1. In addition to recording valid transactions, each new block also creates a pre-determined number of bitcoin. The owner of these bitcoin is determined by the miner. 
+1. Each announced transaction is posted with a small bounty, essentially saying "whoever includes this transaction into a valid block gets XXXX bitcoin." Collectively, these rewards incentivize mining, and enable prioritization of transactions by price.
 
 
 ## Node belief
