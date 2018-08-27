@@ -42,7 +42,7 @@ One result of requiring new blocks to satisfy the hash-condition in order to be 
 
 
 
-## How do these components work together to create agreement among nodes?
+## What does agreement look like?
 
 Proof-of-work allows block creation to be decentralized, but in doing so the network has relinquished **determinism** . Suppose again that Avery announces both "Avery transfers Bitcoin #113 to Bei" and "Avery transfers Bitcoin #113 to Choti" to the network. Valid blocks must be consistent, so in general we expect that only one of these transactions will be incorporated into the blockchain. 
 
@@ -64,3 +64,6 @@ How does this help in the case of the network forking over ownership of Bitcoin 
 What does this mean about permanence of transactions? In the example above, both Choti and Bei saw their transactions from Avery incorporated into the blockchain, and yet after another few block creations, Choti's transaction (in fact the whole Choti-block) disappeared from the network. 
 
 This is an important feature of **global state** in the bitcoin network: mathematically, there is always a (super super tiny) possibility that Choti could mine on the Choti-chain and have a series of incredibly lucky accidents that makes the Choti-chain a longer blockchain than the Bei-chain. In reality though, this possibility is so tiny, and the cost of mining so expensive, that the expected value for this behavior is negative. Conventional wisdom is that transactions roughly 5 blocks old are considered permanent, or final. (There are estimates for the probability that a block with K blocks after it will be replaced in the blockchain.)
+
+### The nature of global state
+
