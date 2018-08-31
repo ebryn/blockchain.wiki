@@ -2,7 +2,7 @@
 
 A [_currency_](https://en.wikipedia.org/wiki/Currency) is "money in any form when in actual use or circulation".
 
-A _digital currency_ is a type of currency only available in digital form. 
+A _digital currency_ is a type of currency only available in digital format. 
 
 Traditionally, currencies are issued by an organization or group of organizations: a nation-state (e.g. USD), a collective of nation-states (e.g. EUR), or a bank (see [here](https://en.wikipedia.org/wiki/Private_currency#Private_bank_notes) for a history). Such currencies are also known by their retronym: _centralized currencies_. The value of a centralized currency is typically assessed by the ability and willingness of the entity issuing the currency to protect its value. Protecting a currency's value can take many forms, including: developing stable markets, inflation rates (related to rate of currency creation and even counterfeit protections), protecting geopolitical interests of the issuing authority.
 
