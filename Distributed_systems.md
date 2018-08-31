@@ -7,10 +7,9 @@ Examples that fit this description include:
 * human brain
 * [ant colony](ant_colony)
 
-
 The diversity of difficulty represented by this definition is worth noting: computer networking, economics, CPU design, neuroscience, and sociobiology are the study of particular kinds of distributed systems. 
 
-The definition of distributed systems is also inherently **compositional**: a finite group of interacting State machines is itself a state machine. In other words, interacting distributed systems are themselves a distributed system. 
+The definition of distributed systems is also inherently **compositional**: a finite collection of interacting state machines is itself a state machine, which in turn implies that a finite collection of interacting distributed systems is itself a distributed system.
 
 An example: an ant is a distributed system in which ant-organs pass messages to one another in various forms (electrical signals between nerves and muscles, chemical signals between organs and brain, etc). An ant colony is a distributed system in which ants pass messages to one another in the form of chemicals called scent trails. The fact that distributed systems are compositional means that an ant colony is also a distributed system in which ant-organs pass messages to one another using electrical signals, chemical signals, and scent trails. 
 
