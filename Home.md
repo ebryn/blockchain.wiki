@@ -1,6 +1,6 @@
 # Contents
 
-At the moment, this wiki is still being organized organically. At the moment, the recommended linear progression is:
+At the moment, this wiki is still being organized organically. The recommended linear progression is:
 
 1. [Distributed systems](Distributed_systems)
 1. [digital currencies](digital_currency)
