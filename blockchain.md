@@ -64,7 +64,9 @@ Part of bitcoin's consensus mechanism includes directions for how nodes should d
 
 In the bitcoin network, nodes following protocol will accept the longest valid chain of blocks as the global state of the network.
 
-How does this help in the case of the network forking over ownership of Bitcoin #113? In that case, each blockchain is the same length (they have both added one new block to their shared history). The extreme unlikelihood of finding a valid block helps again: it makes it very likely that one of these blockchains---either the Bei chain or the Choti chain---will find a valid next-block first. If the Bei chain finds one first, many of the nodes currently holding the Choti-block **will discard the Choti block in order to adopt the Bei-chain** because it is longer. Nodes engaged in mining bring their computational power along with them, and as a result, it becomes more likely that the Bei-chain will outpace the Choti-chain. Eventually, as the Bei-chain continues to outpace the Choti-chain, the remainder of the nodes holding the Choti block switch over to the Bei-chain, including Choti herself!
+How does this help in the case of the network forking over ownership of Bitcoin #113? In that case, each blockchain is the same length (they have both added one new block to their shared history). The extreme unlikelihood of finding a valid block helps again: it makes it very likely that one of these blockchains---either the Bei chain or the Choti chain---will find a valid next-block first. If the Bei chain finds one first, many of the nodes currently holding the Choti-block **will discard the Choti block in order to adopt the Bei-chain** because it is longer. 
+
+Nodes engaged in mining bring their computational power along with them, and as a result, it becomes more likely that the Bei-chain will outpace the Choti-chain. Eventually, as the Bei-chain continues to outpace the Choti-chain, the remainder of the nodes holding the Choti block switch over to the Bei-chain, including Choti herself!
 
 ### Finality
 
