@@ -15,4 +15,4 @@ An example: an ant is a distributed system in which ant-organs pass messages to 
 
 This implies that a given system (the ant colony) will have multiple ways to be expressed as a distributed system. In a system of computers connected over the internet, a block of locally networked computers might be a single node. In the local network, it might be more appropriate to consider each computer as a node. Further still, a [single computer](computer_as_dsys) is itself a distributed system. The choice comes down to: what do we consider the irreducible components of the system? 
 
-### [Blockchain](blockchain) technologies seek to use a distributed system of networked computers to create a  distributed system of [digital currencies](currency) with adjustable incentive structures.
+### Blockchain technologies seek to use a distributed system of networked computers to create a  distributed system of [digital currencies](currency) with adjustable incentive structures.
