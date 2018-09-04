@@ -1,8 +1,8 @@
-# Blockchain (Bitcoin)
+# Bitcoin
 
 ## What is a blockchain, and how does it solve the [trouble with clocks](currency#the-trouble-with-clocks)?
 
-The goal of a blockchain is to create a global ordering of events across the network. The basic idea is simple: every ten minutes, a group of messages is gathered together, given a name ("block number XXXXX"), and linked to the previous block. Messages that occur in earlier blocks are agreed to be earlier than messages which occur in later blocks. Messages in the same block are simultaneous. 
+In the Bitcoin network, the blockchain creates a global ordering of transactions across the network. The basic idea is every ten minutes a group of messages (announced transactions) is gathered together, given a name ("block number N"), and linked to the previous block (number N-1). Transactions that occur in earlier blocks are agreed to be earlier than messages which occur in later blocks. Messages in the same block are simultaneous. 
 
 In order for a blockchain to enable a digital currency to function, block creation must be **consistent**: 
 * (backward consistent) new blocks cannot contain messages that are in conflict with messages in previous blocks. If "Avery transferred bitcoin #113 to Bei" is included in block #10, then block #11 cannot include the transaction "Avery transferred bitcoin #113 to Choti." 
@@ -35,7 +35,7 @@ while MINING:
 ### Incentives to mine (create new blocks)
 
 Mining is integral to the bitcoin network. It is also computationally difficult, and thus financially expensive. Miners are incentivized to do this work in two ways:
-1. In addition to recording valid transactions, each new block also creates a pre-determined number of bitcoin. The owner of these bitcoin is determined by the miner. 
+1. In addition to recording valid transactions, each new block also creates some new bitcoin. The owner of these bitcoin is determined by the miner. 
 1. Fees: each transaction is expected to include a small bounty, essentially saying "whoever includes this transaction into a valid block gets X bitcoin." Currently, each such transaction fee is around $0.5 US, but can be adjusted, which enables prioritization of transactions by price.
 
 One result of requiring new blocks to satisfy the hash-condition in order to be valid is that the right to create the next block of transactions is distributed randomly across the network. The distribution follows the rule: the probability that a node X is "chosen" to create the next block is `{computational power X has devoted to mining} / {computational power the entire network has devoted to mining}.`
@@ -61,9 +61,9 @@ How does this help in the case of the network forking over ownership of Bitcoin 
 
 ### Finality
 
-What does this mean about permanence of transactions? In the example above, both Choti and Bei saw their transactions from Avery incorporated into the blockchain, and yet after another few block creations, Choti's transaction (in fact the whole Choti-block) disappeared from the network. 
+What does this mean about permanence of transactions? In the example above, both Choti and Bei saw their transactions from Avery incorporated into the blockchain, and yet after another few block creations, Choti's transaction (in fact the whole Choti-block) was abandoned by the network. 
 
-This is an important feature of **global state** in the bitcoin network: mathematically, there is always a (super super tiny) possibility that Choti could mine on the Choti-chain and have a series of incredibly lucky accidents that makes the Choti-chain a longer blockchain than the Bei-chain. In reality though, this possibility is so tiny, and the cost of mining so expensive, that the expected value for this behavior is negative. Conventional wisdom is that transactions roughly 5 blocks old are considered permanent, or final. (There are estimates for the probability that a block with K blocks after it will be replaced in the blockchain.)
+This is an important feature of **global state** in the bitcoin network: there is always a (super super tiny) possibility that someone could mine on the Choti-chain and have a series of incredibly lucky accidents that makes the Choti-chain longer than the Bei-chain. In reality though, this possibility is so tiny, and the cost of mining so expensive, that the expected value for this behavior is very negative. Conventional wisdom is that transactions roughly 5 blocks old are considered permanent, or final. 
 
 ### The nature of global state
 
