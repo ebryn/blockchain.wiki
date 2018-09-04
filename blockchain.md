@@ -1,8 +1,13 @@
 # Bitcoin
 
+Like a physical currency, Bitcoin aims to create a database that 
+* generates bitcoin over time
+* records who owns what.
+Each node keeps a record of its version of the history of every bitcoin in the network. In the bitcoin network, at almost every moment in time, almost every node is in agreement about the history of every bitcoin transaction. This is a great achievement, and it comes with a price: the agreed history today may not be the agreed history tomorrow.
+
 ## What is a blockchain, and how does it solve the [trouble with clocks](currency#the-trouble-with-clocks)?
 
-In the Bitcoin network, the blockchain creates a global ordering of transactions across the network. The basic idea is every ten minutes a group of messages (announced transactions) is gathered together, given a name ("block number N"), and linked to the previous block (number N-1). Transactions that occur in earlier blocks are agreed to be earlier than messages which occur in later blocks. Messages in the same block are simultaneous. 
+In the Bitcoin network, the blockchain creates a global ordering of transactions across the network. The basic idea is every ten minutes a group of messages (announced transactions) is gathered together, given a name ("block number N"), and linked to the previous block (block number N-1). Transactions that occur in earlier blocks are agreed to be earlier than messages which occur in later blocks. Messages in the same block are simultaneous. 
 
 In order for a blockchain to enable a digital currency to function, block creation must be **consistent**: 
 * (backward consistent) new blocks cannot contain messages that are in conflict with messages in previous blocks. If "Avery transferred bitcoin #113 to Bei" is included in block #10, then block #11 cannot include the transaction "Avery transferred bitcoin #113 to Choti." 
@@ -42,28 +47,29 @@ One result of requiring new blocks to satisfy the hash-condition in order to be 
 
 
 
-# What does agreement look like?
+## What does agreement look like?
 
-Proof-of-work allows block creation to be decentralized, but in doing so the network has relinquished **determinism** . Suppose again that Avery announces both "Avery transfers Bitcoin #113 to Bei" and "Avery transfers Bitcoin #113 to Choti" to the network. Valid blocks must be consistent, so in general we expect that only one of these transactions will be incorporated into the blockchain. 
+Proof-of-work allows block creation to be decentralized, but in doing so the network has relinquished **determinism**. Consider the following scenario.
+
+Avery announces "Avery transfers Bitcoin #113 to Bei" and "Avery transfers Bitcoin #113 to Choti" to the bitcoin network. Valid blocks must be consistent, so in general we expect that only one of these transactions will be incorporated into the blockchain. 
 
 That is what typically happens. Some miners will incorporate "Avery transfers Bitcoin #113 to Choti" in their proposed blocks, while others will incorporate "Avery transfers Bitcoin #113 to Bei." Because of how unlikely it is to discover valid blocks, once a valid block is discovered it usually has time to spread throughout the network before any other blocks can be discovered. If that block includes "Avery transfers Bitcoin #113 to Bei," then as soon as it is announced and accepted by the network, miners will no longer attempt to incorporate the transaction "Avery transfers Bitcoin #113 to Choti" in any future blocks. 
 
-Sometimes, two blocks can be discovered close enough in time that they each spread to some parts of the network. In this case, the blockchain has become **forked**: the network is in disagreement about which transactions comprise the current block. In this case, the value of Bitcoin #113 is in jeopardy: Choti can spend that coin on the part of network that adopted the block with her as the recipient, while Bei can spend that coin on the part of the network that adopted the the block with him as the recipient. A currency cannot survive constant subdivision of the nodes that will accept it as legal tender.
+It can happen that two valid blocks are discovered close enough in time that each spreads to some portion of the network. In this case, the blockchain has become **forked**: the network is in disagreement about which transactions comprise the current block. This kind of disagreement puts the value of Bitcoin #113 in jeopardy: Choti can spend Bitcoin #113 on the part of network that adopted the block with her as the recipient, while Bei can spend that coin on the part of the network that adopted the the block with him as the recipient. A currency cannot survive constant subdivision of the nodes that will accept it as legal tender.
 
-Part of bitcoin's consensus mechanism includes protocol on how nodes should decide which blockchain is correct.
+Part of bitcoin's consensus mechanism includes directions for how nodes should decide between competing valid blocks.
 
 
 ### Node belief
 
 In the bitcoin network, nodes following protocol will accept the longest valid chain of blocks as the global state of the network.
 
-How does this help in the case of the network forking over ownership of Bitcoin #113? In that case, each blockchain is the same length. The extreme unlikelihood of finding a valid block helps again: it makes it very likely that one of these blockchains---either the Bei chain or the Choti chain---will find a valid next-block first. If the Bei chain finds one first, many of the nodes currently holding the Choti-block **will discard the Choti block in order to adopt the Bei-chain** because it is longer. While it's certainly possible that an unlikely series of block discoveries will occur that add blocks to the Choti-block, what's more likely is that the vast majority of mining nodes will switch to the longer chain, and begin mining a new block there, improving the strength of the Bei-chain's mining pool. This in turn makes it even more likely that the newest block will appear on the Bei-chain, eventually bringing over the remainder of the nodes from the Choti block, even Choti herself.
+How does this help in the case of the network forking over ownership of Bitcoin #113? In that case, each blockchain is the same length (they have both added one new block to their shared history). The extreme unlikelihood of finding a valid block helps again: it makes it very likely that one of these blockchains---either the Bei chain or the Choti chain---will find a valid next-block first. If the Bei chain finds one first, many of the nodes currently holding the Choti-block **will discard the Choti block in order to adopt the Bei-chain** because it is longer. Nodes engaged in mining bring their computational power along with them, and as a result, it becomes more likely that the Bei-chain will outpace the Choti-chain. Eventually, as the Bei-chain continues to outpace the Choti-chain, the remainder of the nodes holding the Choti block switch over to the Bei-chain, including Choti herself!
 
 ### Finality
 
-What does this mean about permanence of transactions? In the example above, both Choti and Bei saw their transactions from Avery incorporated into the blockchain, and yet after another few block creations, Choti's transaction (in fact the whole Choti-block) was abandoned by the network. 
+What does this mean about permanence of transactions? In the example above, both Choti and Bei saw their transactions from Avery incorporated into the blockchain, and yet after another block or two were created, Choti's transaction (in fact the whole Choti-fork) was abandoned by the network. 
 
-This is an important feature of **global state** in the bitcoin network: there is always a (super super tiny) possibility that someone could mine on the Choti-chain and have a series of incredibly lucky accidents that makes the Choti-chain longer than the Bei-chain. In reality though, this possibility is so tiny, and the cost of mining so expensive, that the expected value for this behavior is very negative. Conventional wisdom is that transactions roughly 5 blocks old are considered permanent, or final. 
+This is an important feature of **global state** in the bitcoin network: just like the [ant colony][ant_colony], there is no internal-to-the-system mechanism that indicates when local state (an announced transaction, a few ants finding food) becomes global state (a transaction recognized by the network, the ant colony acting at large to retrieve the food).
 
-### The nature of global state
-
+There is always a (super super tiny) possibility that someone could mine on the Choti-chain and have a series of incredibly lucky hash-accidents that make the Choti-chain longer than the Bei-chain, even if the Bei-chain is several blocks ahead. In reality though, this possibility is so tiny (and gets smaller every time a new block is added to the Bei-chain) and the cost of mining so expensive that the expected value for this behavior is very negative. Conventional wisdom is that transactions roughly 5 blocks old are considered permanent, or _final_. 
