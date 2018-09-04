@@ -29,9 +29,7 @@ There is only one specification for any currency: that people believe it has val
 
 ## Cryptography and ownership
 
-[Public key encryption](https://en.wikipedia.org/wiki/Public-key_cryptography) enables verifiable digital signatures. 
-
-
+[Public key encryption](https://en.wikipedia.org/wiki/Public-key_cryptography) enables verifiable digital signatures, and for the moment we will gloss over how this technology is used to create and transfer bitcoin.
 
 ## The trouble with clocks
 
