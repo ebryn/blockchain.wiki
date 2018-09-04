@@ -1,4 +1,4 @@
-# Currency
+## Currency
 
 A [_currency_](https://en.wikipedia.org/wiki/Currency) is "money in any form when in actual use or circulation". Another way to think about currency is as a unit of measure: much in the way an inch is an arbitrary and useful measure of length, a dollar is an arbitrary and useful measure of value. 
 
