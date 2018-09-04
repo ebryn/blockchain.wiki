@@ -42,7 +42,7 @@ One result of requiring new blocks to satisfy the hash-condition in order to be 
 
 
 
-## What does agreement look like?
+# What does agreement look like?
 
 Proof-of-work allows block creation to be decentralized, but in doing so the network has relinquished **determinism** . Suppose again that Avery announces both "Avery transfers Bitcoin #113 to Bei" and "Avery transfers Bitcoin #113 to Choti" to the network. Valid blocks must be consistent, so in general we expect that only one of these transactions will be incorporated into the blockchain. 
 
