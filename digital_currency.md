@@ -1,10 +1,19 @@
-# Digital currency
+# Currency
 
-A [_currency_](https://en.wikipedia.org/wiki/Currency) is "money in any form when in actual use or circulation".
+A [_currency_](https://en.wikipedia.org/wiki/Currency) is "money in any form when in actual use or circulation". Another way to think about currency is as a unit of measure: much in the way an inch is an arbitrary and useful measure of length, a dollar is an arbitrary and useful measure of value. 
 
-A _digital currency_ is a type of currency only available in digital format. 
+In recent human history (the last 2000 years) currencies have been physical tokens issued by an organization or group of organizations: a nation-state (e.g. USD), a collective of nation-states (e.g. EUR), or a bank (see [here](https://en.wikipedia.org/wiki/Private_currency#Private_bank_notes) for some history). Such currencies are also known by their retronym: _centralized currencies_. 
 
-Traditionally, currencies are issued by an organization or group of organizations: a nation-state (e.g. USD), a collective of nation-states (e.g. EUR), or a bank (see [here](https://en.wikipedia.org/wiki/Private_currency#Private_bank_notes) for a history). Such currencies are also known by their retronym: _centralized currencies_. The value of a centralized currency is typically assessed by the ability and willingness of the entity issuing the currency to protect its value. Protecting a currency's value can take many forms, including: developing stable markets, inflation rates (related to rate of currency creation and even counterfeit protections), protecting geopolitical interests of the issuing authority.
+The value of any currency is defined by the value people are willing to trade it for. This willingness to trade value for a token representing value depends on the belief that the token can be exchanged again at a later time for something of value. Centralized currencies are often protected, and manipulated, by the issuing authority. The United States government deploys many strategies to enhance the value of the USD, including: 
+- counterfeit prosecution
+- creating and enforcing stable markets for the dollar (domestically and internationally)
+- managing inflation.
+
+
+## Digital currency 
+
+A _digital currency_ is a currency (only?) available in digital format. Until the invention of Bitcoin, most currencies satisfying this definition were digital representations of a physical, centralized currency. Examples include e-Banking, digital wallets such as Google Pay, Apple Pay, and Venmo, and the [central bank digital currency system](https://en.wikipedia.org/wiki/Central_Bank_Digital_Currency).
+
 
 A currency that is issued without reliance on specific users with special privileges is called a _decentralized currency_. One example of a decentralized currency is gold. Typically, the phrase decentralized currency is used to refer to a digital currency that is also decentralized.
 
