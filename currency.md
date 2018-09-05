@@ -2,7 +2,7 @@
 
 A [_currency_](https://en.wikipedia.org/wiki/Currency) is "money in any form when in actual use or circulation". Another way to think about currency is as a unit of measure: much in the way an inch is an arbitrary and useful measure of length, a dollar is an arbitrary and useful measure of value. 
 
-In recent human history (the last 2000 years) currencies have been physical tokens issued by an organization or group of organizations: a nation-state (e.g. USD), a collective of nation-states (e.g. EUR), or a bank (see [here](https://en.wikipedia.org/wiki/Private_currency#Private_bank_notes) for some history). Such currencies are also known by their retronym: _centralized currencies_. 
+In most of recent human history currencies have been physical tokens issued by an organization or group of organizations: a nation-state (e.g. USD), a collective of nation-states (e.g. EUR), or a bank (see [here](https://en.wikipedia.org/wiki/Private_currency#Private_bank_notes) for some history). Such currencies are also known by their retronym: _centralized currencies_. 
 
 The value of any currency is defined by the value people are willing to trade it for. This willingness to trade value for a token representing value depends on the belief that the token can be exchanged again at a later time for something of value. Centralized currencies are often protected, and manipulated, by the issuing authority. The United States government deploys many strategies to enhance the value of the USD, including: 
 * counterfeit prosecution
@@ -22,10 +22,11 @@ A currency that is issued without relying on a fixed-set users with special priv
 
 There is only one specification for any currency: that people believe it has value. In order to be used as a physical currency would be, there are some basic principles that should be implemented:
 
-- tokens must be verifiable
+- tokens must be verifiable 
 - token ownership must be verifiable
 - tokens must be single-use
 
+**Food for thought:** these are specifications for ensuring that a currency with value does not lose its value (to counterfeiting). Does a currency need to have specifications that produce value?
 
 ## Cryptography and ownership
 
