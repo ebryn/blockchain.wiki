@@ -2,9 +2,9 @@
 
 Like a physical currency, Bitcoin aims to create a database that 
 * generates bitcoin over time
-* records who owns what.
+* records who owns which bitcoin.
 
-Each node keeps a record of its version of the history of every bitcoin in the network. In the bitcoin network, at almost every moment in time, almost every node is in agreement about the history of every bitcoin transaction. This is a great achievement, and it comes with a price: the agreed history today may not be the agreed history tomorrow.
+Each node in the network stores its own version of the entire transaction history of every bitcoin. In the bitcoin network, at almost every moment in time, almost every node is in agreement about the history of every bitcoin transaction. This is a great achievement, and it comes with a price: the agreed history today may not be the agreed history tomorrow.
 
 ## What is a blockchain, and how does it solve the [trouble with clocks](currency#the-trouble-with-clocks)?
 
