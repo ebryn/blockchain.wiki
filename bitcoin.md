@@ -76,3 +76,9 @@ What does this mean about permanence of transactions? In the example above, both
 This is an important feature of **global state** in the bitcoin network: just like the [ant colony][ant_colony], there is no internal-to-the-system mechanism that indicates when local state (an announced transaction, a few ants finding food) becomes global state (a transaction recognized by the network, the ant colony acting at large to retrieve the food).
 
 There is always a (super super tiny) possibility that someone could mine on the Choti-chain and have a series of incredibly lucky hash-accidents that make the Choti-chain longer than the Bei-chain, even if the Bei-chain is several blocks ahead. In reality though, this possibility is so tiny (and gets smaller every time a new block is added to the Bei-chain) and the cost of mining so expensive that the expected value for this behavior is very negative. Conventional wisdom is that transactions roughly 5 blocks old are considered permanent, or _final_. 
+
+
+**Food for thought:**
+* What stops someone from mining blocks in advance?
+* What stops someone from taking a newly mined block, replacing the miner's address with their own address, and claiming the block as their own?
+* How many kinds of "global state" can you imagine in the bitcoin network? When do they agree?
