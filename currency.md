@@ -2,12 +2,16 @@
 
 A [_currency_](https://en.wikipedia.org/wiki/Currency) is "money in any form when in actual use or circulation". Another way to think about currency is as a unit of measure: much in the way an inch is an arbitrary and useful measure of length, a dollar is an arbitrary and useful measure of value. 
 
+**Food for thought:** 
+* How is an inch defined? How does it change in response to what people believe? Is the same true for a currency?
+* In what way does currency behave like a distributed system? What is the global state computing? 
+
 In most of recent human history currencies have been physical tokens issued by an organization or group of organizations: a nation-state (e.g. USD), a collective of nation-states (e.g. EUR), or a bank (see [here](https://en.wikipedia.org/wiki/Private_currency#Private_bank_notes) for some history). Such currencies are also known by their retronym: _centralized currencies_. 
 
-The value of any currency is defined by the value people are willing to trade it for. This willingness to trade value for a token representing value depends on the belief that the token can be exchanged again at a later time for something of value. Centralized currencies are often protected, and manipulated, by the issuing authority. The United States government deploys many strategies to enhance the value of the USD, including: 
+The value of any currency is defined by the value people are willing to trade it for. This willingness to trade value for a token representing value depends on the belief that the token can be exchanged again for something (else) of value. Centralized currencies are often protected (manipulated) by their issuing authority. The United States government deploys many strategies to enhance the value of the US dollar, including: 
 * counterfeit prosecution
-* creating and enforcing stable markets for the dollar (domestically and internationally)
-* managing inflation and [irregular crises](https://en.wikipedia.org/wiki/Quantitative_easing)
+* creating and enforcing stable markets for the dollar (domestically and internationally, diplomatically and structurally and with military force)
+* managing inflation and [monetary crises](https://en.wikipedia.org/wiki/Quantitative_easing)
 
 
 ## Digital currency 
@@ -15,22 +19,22 @@ The value of any currency is defined by the value people are willing to trade it
 A _digital currency_ is a currency (only?) available in digital format. Until the invention of Bitcoin, most currencies satisfying this definition were digital representations of a physical, centralized currency. Examples include e-Banking, digital wallets such as Google Pay, Apple Pay, and Venmo, and the [central bank digital currency system](https://en.wikipedia.org/wiki/Central_Bank_Digital_Currency).
 
 
-A currency that is issued without relying on a fixed-set users with special privileges is called a _decentralized currency_. One example of a decentralized currency is gold---because gold is a fiat currency issued by culture rather than government.  In this wiki, the phrase decentralized currency is used to refer to a digital currency that is also decentralized.
+A currency that is issued without relying on a fixed-set users with special privileges is called a _decentralized currency_. One example of a decentralized currency is gold, because it is a fiat currency issued by culture rather than government.  In this wiki, the phrase decentralized currency is used to refer to a digital currency that is also decentralized.
 
 
 ## Specs for digital currency
 
-There is only one specification for any currency: that people believe it has value. In order to be used as a physical currency would be, there are some basic principles that should be implemented:
+There is only one specification for any currency: people believe it has value. In order to be used as a physical currency would be, there are some basic principles that should be implemented:
 
 - tokens must be verifiable 
 - token ownership must be verifiable
 - tokens must be single-use
 
-**Food for thought:** these are specifications for ensuring that a currency with value does not lose its value (to counterfeiting). Does a currency need to have specifications that produce value?
+**Food for thought:** these are specifications for ensuring that a currency with value does not lose its value (to counterfeiting). Does a currency need to have specifications that produce value? What value does a cryptocurrency like Bitcoin provide?
 
 ## Cryptography and ownership
 
-[Public key encryption](https://en.wikipedia.org/wiki/Public-key_cryptography) enables verifiable digital signatures, and for the moment we will gloss over how this technology is used to create and transfer bitcoin.
+[Public key encryption](https://en.wikipedia.org/wiki/Public-key_cryptography) enables verifiable digital signatures, and for the moment we will gloss over how this technology is used to create and transfer bitcoin. At the moment, it is enough to note that bitcoin are tied to a user's public key, so that claims of ownership and announcements of transfer of ownership can be verified by that user's private key signature.
 
 ## The trouble with clocks
 
@@ -38,8 +42,8 @@ In daily life, we rightly imagine that events occur in a discernible order, and 
 
 Digital currencies, on the other hand, are transferred by passing messages in a digital network. In order for Avery to give a particular bitcoin to Bei, Avery announces to the network "Avery is giving bitcoin #113 to Bei." What is to stop Avery from making this announcement and also making the announcement "Avery is giving bitcoin #113 to Choti"? 
 
-The natural answer is: nothing! Digital currencies are information, and information can be easily duplicated. In order for a digital currency to perform its function, users must have a [mechanism](consensus_mechanism) by which they can agree on who owns what. But why can't we just imitate physical currency? What's wrong with building a system where the owner of bitcoin #113 is whichever announcement happened first?
+The answer is: nothing! Digital currencies are information, and information can be easily duplicated. In order for a digital currency to perform its function, users must have a [mechanism](consensus_mechanism) by which they can agree on who owns what. 
 
-The problem is that in an information network, messages spread through the network from node to node. While one node may receive Avery's transfer to Bei first, another node could receive Avery's transfer to Choti first. In a network that has [topology](graph_topology), there is [no guarantee of a coherent ordering of events](https://amturing.acm.org/p558-lamport.pdf). In other words, different nodes in the network will receive messages in different order. Without a coherent ordering of transactions, digital currencies are unable to perform their function. 
+The trouble is that in an information network, messages spread through the network from node to node. While one node may receive Avery's transfer to Bei first, another node could receive Avery's transfer to Choti first. In a network that has [topology](graph_topology), there is [no guarantee of a coherent ordering of events](https://amturing.acm.org/p558-lamport.pdf). In other words, various nodes in the network will receive messages in varying order. Without a coherent (globally agreed-on) ordering of transactions, digital currencies are unable to perform their function. 
 
 In a CPU, this problem is solved by central authority: a single node generates a clock signal which all other nodes use as a reference for ordering events. **The innovation of [bitcoin](bitcoin) was the invention of a decentralized strategy for global agreement on the ordering of events in a peer-to-peer network: the blockchain.**
