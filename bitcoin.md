@@ -6,9 +6,11 @@ Like a physical currency, Bitcoin aims to create a database that
 
 Each node in the network stores its own version of the entire transaction history of every bitcoin. In the bitcoin network, at almost every moment in time, almost every node is in agreement about the history of every bitcoin transaction. This is a great achievement, and it comes with a price: the agreed history today may not be the agreed history tomorrow.
 
-## What is a blockchain, and how does it solve the [trouble with clocks](currency#the-trouble-with-clocks)?
+## The blockchain
 
-In the Bitcoin network, the blockchain creates a global ordering of transactions across the network. The basic idea is every ten minutes a group of messages (announced transactions) is gathered together, given a name ("block number N"), and linked to the previous block (block number N-1). Transactions that occur in earlier blocks are agreed to be earlier than messages which occur in later blocks. Messages in the same block are simultaneous. 
+In the Bitcoin network, the blockchain refers to a technique for creating a global ordering of transactions across the network. The basic idea is every ten minutes a group of messages (transactions) is gathered together, given a name ("block number N"), and linked to the previous block (block number N-1). Transactions that occur in earlier blocks are agreed to be earlier than messages which occur in later blocks. Messages in the same block are simultaneous. 
+
+### How does a blockchain solve the [trouble with clocks](currency#the-trouble-with-clocks)?
 
 In order for a blockchain to enable a digital currency to function, block creation must be **consistent**: 
 * (backward consistent) new blocks cannot contain messages that are in conflict with messages in previous blocks. If "Avery transferred bitcoin #113 to Bei" is included in block #10, then block #11 cannot include the transaction "Avery transferred bitcoin #113 to Choti." 
