@@ -32,3 +32,7 @@ In the Bitcoin network, every account is controlled externally. In particular, t
 In Ethereum, a message between external accounts is processed similarly. A message to a contract account (either from an externally owned account, or from another contract account!) must be processed on-chain by mining like any other blockchain transaction; in particular, the contract code that must be executed as a response to the message is also processed on-chain by mining. 
 
 Miners, then, are required to do more than bundle up transactions, verify a finite list of inequalities, and find an appropriately small hash for their bundle. They must bundle up transactions, and perform the computations triggered by these transactions, and perform the computations triggered by those, etc... It is quite possible that the list of things to do never ends, as in the case of two contracts [calling each other back and forth](https://www.pcmag.com/article2/0,2817,2384102,00.asp).
+
+## Gas
+
+
