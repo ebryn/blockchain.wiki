@@ -51,3 +51,7 @@ When a new block is announced to the network, users verify that the block is val
 1. Transfer transaction value from sender's account to receiving account. If the receiving account does not exist, create it. If the receiving account is a contract, run the contract's code to completion or until the execution runs out of gas.
 1. If the value transfer failed, revert all state changes except the payment of fees, and add the fees to the miner's account.
 1. Otherwise, refund the fees for all remaining gas to the sender, and send the fees paid for gas consumed to the miner.
+
+Some observations:
+- each node in the Ethereum network executes the code for any contracts called by transactions in the new block when verifying the validity of new blocks.
+- global state in the Ethereum network is *probabilistic* as in the [Bitcoin network](bitcoin#what-does-agreement-look-like); in this case the state in question is more complicated than a ledger.
