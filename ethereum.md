@@ -22,9 +22,9 @@ The Ethereum network generalizes Bitcoin by introducing a new kind of user: the 
 - make changes to its (private, persistent) storage. 
 
 Some examples of contract accounts that might be useful:
--decentralized [escrow account](https://en.wikipedia.org/wiki/Escrow)
--executor of any contract whose conditions can be determined by the blockchain (At present, conditionals that depend on the state of the physical world seem out of reach. For example, a group of people living in a neighborhood with poor road maintenance might want to issue a contract that pays out X dollars in Ether for every pothole fixed within a certain area. How would the blockchain know whether there is a pothole in a given place, and whether it was actually fixed?)
--contracts that manage and generate their own tokens; these "sub-tokens" of Ether would have their own rules (enforced by Ethereum's rules!) and a value relative to Ether.
+- decentralized [escrow account](https://en.wikipedia.org/wiki/Escrow)
+- executor of any contract whose conditions can be determined by the blockchain (At present, conditionals that depend on the state of the physical world seem out of reach. For example, a group of people living in a neighborhood with poor road maintenance might want to issue a contract that pays out X dollars in Ether for every pothole fixed within a certain area. How would the blockchain know whether there is a pothole in a given place, and whether it was actually fixed?)
+- contracts that manage and generate their own tokens; these "sub-tokens" of Ether would have their own rules (enforced by Ethereum's rules!) and a value relative to Ether.
 
 
 In the Bitcoin network, every account is controlled externally. In particular, transactions between accounts are generated **outside** the Bitcoin network, and then processed by the network. Recall that Bitcoin miners bundle transactions, verify that they are valid (that the accounts in question have the money they want to spend), and then search for a small hash value for their bundle.
