@@ -54,4 +54,4 @@ When a new block is announced to the network, users verify that the block is val
 
 Some observations:
 - each node in the Ethereum network executes the code for any contracts called by transactions in the new block when verifying the validity of new blocks.
-- global state in the Ethereum network is *probabilistic* as in the [Bitcoin network](bitcoin#what-does-agreement-look-like); in this case the state in question is more complicated than a ledger.
+- global state in the Ethereum network is only ever [probabilistically final](bitcoin#finality).
