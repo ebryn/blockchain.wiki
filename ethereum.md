@@ -36,4 +36,18 @@ Miners, then, are required to do more than bundle up transactions, verify a fini
 
 ## Gas
 
+The problem presented by Turing complete contracts on the blockchain is even worse than stated: determining whether a particular program (or collection of programs interacting) has finite runtime is known to be [undecidable by any algorithm](https://en.wikipedia.org/wiki/Halting_problem). Unaddressed, this problem leaves the Ethereum network susceptible to attack. 
 
+In order to prevent these infinite loops, Ethereum uses a fundamental unit of computation, called *gas*. Each transaction submitted to the network must also specify its:
+- ``STARTGAS``, a number representing the maximum number of computational steps the transaction may use
+- ``GASPRICE``, a number representing the fee (in ETH) the transactor will pay per unit of gas used.
+
+If a transaction runs out of gas before it can be completed, all changes made by that transaction are reverted to their original state, with the exception of gas fees which are still paid to the miner (provided the miner's block is actually incorporated into the blockchain). 
+
+When a new block is announced to the network, users verify that the block is valid (just as they did for Bitcoin), but the verification is slightly more involved (see [here](https://github.com/ethereum/wiki/wiki/White-Paper#ethereum-state-transition-function)):
+1. Check the transaction is well-formed
+1. Verify that the sender can afford to pay STARTGAS x GASPRICE
+1. Initialize gas, subtract gas to cover the cost of the *data* in the message (before performing computation)
+1. Transfer transaction value from sender's account to receiving account. If the receiving account does not exist, create it. If the receiving account is a contract, run the contract's code to completion or until the execution runs out of gas.
+1. If the value transfer failed, revert all state changes except the payment of fees, and add the fees to the miner's account.
+1. Otherwise, refund the fees for all remaining gas to the sender, and send the fees paid for gas consumed to the miner.
