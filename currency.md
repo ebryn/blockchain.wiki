@@ -24,7 +24,9 @@ There is only one specification for any currency: people believe it has value. I
 
 - tokens must be verifiable 
 - token ownership must be verifiable
-- tokens must be single-use
+- tokens must be single-use (If I give you a token I can't then give the same token to
+  someone else, this is called the double-spend problem)
+- tokens must be scarce
 
 ## Cryptography and ownership
 
