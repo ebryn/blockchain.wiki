@@ -75,7 +75,7 @@ Nodes engaged in mining bring their computational power along with them, and as 
 
 What does this mean about permanence of transactions? In the example above, both Choti and Bei saw their transactions from Avery incorporated into the blockchain, and yet after another block or two were created, Choti's transaction (in fact the whole Choti-fork) was abandoned by the network. 
 
-This is an important feature of **global state** in the bitcoin network: just like the [ant colony][ant_colony], there is no internal-to-the-system mechanism that indicates when local state (an announced transaction, a few ants finding food) becomes global state (a transaction recognized by the network, the ant colony acting at large to retrieve the food).
+This is an important feature of **global state** in the bitcoin network: just like the [ant colony](ant_colony), there is no internal-to-the-system mechanism that indicates when local state (an announced transaction, a few ants finding food) becomes global state (a transaction recognized by the network, the ant colony acting at large to retrieve the food).
 
 There is always a (super super tiny) possibility that someone could mine on the Choti-chain and have a series of incredibly lucky hash-accidents that make the Choti-chain longer than the Bei-chain, even if the Bei-chain is several blocks ahead. In reality though, this possibility is so tiny (and gets smaller every time a new block is added to the Bei-chain) and the cost of mining so expensive that the expected value for this behavior is very negative. Conventional wisdom is that transactions roughly 5 blocks old are considered permanent, or _final_. 
 
