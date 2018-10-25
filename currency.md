@@ -24,22 +24,20 @@ There is only one specification for any currency: people believe it has value. I
 
 - tokens must be verifiable 
 - token ownership must be verifiable
-- tokens ownership must change once the token is used (If I give you a token I can't then give the same token to
-  someone else; this is called the Double-Spend Problem)
+- tokens ownership must change when the token is used (if I give you a token, I cannot also give that token to
+  someone else; creating digital objects with this property is called the Double-Spend Problem)
 
 ## Cryptography and ownership
 
 [Public key encryption](https://en.wikipedia.org/wiki/Public-key_cryptography) enables verifiable digital signatures. Users have two keys, a public key and a private key. A digital signature can be attached to some data (such as a transaction), and is proof that the creator of the signature had possession of the private key (or access to non-public advances in cryptography). In a transaction, bitcoin are sent [to public keys](https://en.bitcoin.it/wiki/Transaction#Pay-to-PubkeyHash), and may only be spent with a signature which matches the public key they were sent to. In this way, Bitcoin coins are "owned" by whoever knows the private key which can spend them.
 
-## The trouble with clocks
+## Conflicting transactions
 
 In daily life, we rightly imagine that events occur in a discernible order, and that later events are constrained by earlier events. If I spend a particular dollar bill at 9:00am at the grocery store, I can't spend it again just a few minutes later at the cafe.
 
 Digital currencies, on the other hand, are transferred by passing messages in a digital network. In order for Avery to give a particular bitcoin to Bei, Avery announces to the network "Avery is giving bitcoin #113 to Bei." What is to stop Avery from making this announcement and also making the announcement "Avery is giving bitcoin #113 to Choti"? 
 
-The answer is: nothing! Digital currencies are information, and information can be easily duplicated. In order for a digital currency to perform its function, users must have a [mechanism](consensus_mechanism) by which they can agree on who owns what. 
-
-In an information network, messages spread through the network from node to node. While one node may receive Avery's transfer to Bei first, another node could receive Avery's transfer to Choti first. In a network that has [topology](graph_topology), there is [no guarantee of a coherent ordering of events](https://amturing.acm.org/p558-lamport.pdf). In other words, various nodes in the network will receive messages in varying order. Without a coherent (globally agreed-on) ordering of transactions, digital currencies are unable to perform their function. 
+The answer is: nothing! Digital currencies are information, and information can be easily duplicated. In order for a digital currency to perform its function, users must have a [mechanism](consensus_mechanism) by which they can agree on who owns what. In other words, in order for a digital currency to function as a currency, there must be a way for the network to come to agreement about which transactions to consider "real."
 
 In a CPU, this problem is solved by central authority: a single node generates a clock signal which all other nodes use as a reference for ordering events. **The innovation of [bitcoin](bitcoin) was the invention of a decentralized strategy for global agreement on the ordering of events in a peer-to-peer network: the blockchain.**
 
