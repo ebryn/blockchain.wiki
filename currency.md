@@ -24,13 +24,12 @@ There is only one specification for any currency: people believe it has value. I
 
 - tokens must be verifiable 
 - token ownership must be verifiable
-- tokens must be single-use (If I give you a token I can't then give the same token to
-  someone else, this is called the double-spend problem)
-- tokens must be scarce
+- tokens ownership must change once the token is used (If I give you a token I can't then give the same token to
+  someone else; this is called the Double-Spend Problem)
 
 ## Cryptography and ownership
 
-[Public key encryption](https://en.wikipedia.org/wiki/Public-key_cryptography) enables verifiable digital signatures. Users have two keys, a public key and a private key. A digital signature can be attached to some data (such as a transaction), and is proof that the creator of the signature had possession of either the private key or non-public advances in cryptography. Bitcoin coins are sent [to public keys](https://en.bitcoin.it/wiki/Transaction#Pay-to-PubkeyHash), and may only be spent with a signature which matches the public key they were sent to. In this way, Bitcoin coins are "owned" by whoever knows the private key which can spend them.
+[Public key encryption](https://en.wikipedia.org/wiki/Public-key_cryptography) enables verifiable digital signatures. Users have two keys, a public key and a private key. A digital signature can be attached to some data (such as a transaction), and is proof that the creator of the signature had possession of the private key (or access to non-public advances in cryptography). In a transaction, bitcoin are sent [to public keys](https://en.bitcoin.it/wiki/Transaction#Pay-to-PubkeyHash), and may only be spent with a signature which matches the public key they were sent to. In this way, Bitcoin coins are "owned" by whoever knows the private key which can spend them.
 
 ## The trouble with clocks
 
