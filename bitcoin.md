@@ -10,13 +10,13 @@ Each node in the network stores its own version of the entire transaction histor
 
 In the Bitcoin network, the blockchain refers to a technique for deciding which transactions will be considered "real" / "to have happened." The basic idea is every ten minutes a group of messages (transactions) is gathered together, given a name ("block number N"), and linked to the previous block (block number N-1). Transactions that occur in block N+1 must be mutually consistent, and valid with respect to the state of the network in block N.
 
-### How does a blockchain solve the [trouble with clocks](currency#the-trouble-with-clocks)?
+### How does a blockchain solve the [trouble with conflicting transactions](currency#conflicting-transactions)?
 
 In order for a blockchain to enable a digital currency to function, block creation must be **consistent**: 
 * (backward consistent) new blocks cannot contain messages that are in conflict with messages in previous blocks. If "Avery transferred bitcoin #113 to Bei" is included in block #10, then block #11 cannot include the transaction "Avery transferred bitcoin #113 to Choti." 
 * (self consistent) new blocks cannot contain messages that conflict with messages within that same block. Again, if "Avery transferred bitcoin #113 to Bei" is included in block #10, then block #10 cannot also include the transaction "Avery transferred bitcoin #113 to Choti." 
 
-In order for blockchain to enable a digital currency to be decentralized, block creation itself must be decentralized. Creating new blocks is known as "mining."
+In the Bitcoin network, block creation is decentralized; creating new blocks is called "mining."
 
 ### Decentralized block creation via proof-of-work
 
