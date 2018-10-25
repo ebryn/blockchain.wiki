@@ -20,23 +20,23 @@ In the Bitcoin network, block creation is decentralized; creating new blocks is 
 
 ### Decentralized block creation via proof-of-work
 
-Bitcoin's consensus mechanism for block creation relies on the existence of a special function H that:
+Bitcoin's protocol for block creation relies on the existence of a special function H that:
 * transforms a string of arbitrary length into a (almost always) unique 256-bit string
 * is easy to compute (computing the hash of something is simple)
-* is impossible to predict; in other words, impossible to back-solve. For a given output of H, the best algorithm for finding what produced it is to guess-and-check. In particular, small variations in the input produce drastic changes in the output.
+* is impossible to predict the values of, and in particular impossible to back-solve. For a given output of H, the best algorithm for finding what produced it is to guess-and-check; small variations in the input produce drastic unpredictable changes in the output.
 
-Let's call any function H with those properties our "hash function." The hash function will act as a gatekeeper for new blocks: in the bitcoin protocol a new block of (consistent) transactions is only acceptable by the network if a number N is found so that the hash value `H(current block, proposed new block, N)` has a very rare property. It doesn't matter what the property is, only that it is easily verifiable, and that its unlikelihood can be adjusted to compensate for increasing computer power.
+Let's call any function H with those properties our "hash function." The hash function will act as a gatekeeper for new blocks: in the bitcoin protocol a new block of (consistent) transactions is acceptable by the network only if a number N is found so that the hash value `H(current block, proposed new block, N)` has a very rare property. It doesn't matter what the property is, only that it is easily verifiable, and that its unlikelihood can be adjusted to compensate for increasing computer power.
 
-In the bitcoin protocol, the hash value `H(current block, proposed new block, N)` is required to begin with a certain number of 0 bits. To see why this works, think of the hash function as assigning a random number to every possible input. The hash function will yield an output where the first bit is 0 for about half of all the possible inputs. So, to come up with a block with one leading 0 bit we'll need to try two different values of N, on average. The hash function will return a bit string with two leading 0 bits for about a quarter of all inputs, so if we're trying to build a block which has a hash with two leading 0 bits we can expect to need to try four different Ns before we find one which works. You can see how this gets hard very quickly! As of October 2018 the bitcoin network is trying 55x10^18 values of N every second but only finds a block every 10 minutes.
+In the bitcoin protocol, the 256-bit hash value `H(current block, proposed new block, N)` is required to begin with a certain number of "0" bits. Knowledge about the hash function is essentially null, and so we can think of it as assigning a random number to every possible input. The hash function will yield an output where the first bit is 0 for about half of all the possible inputs; so to come up with a block whose hash has one leading 0 bit we'll need to try twice on average. The hash function will return a bit string with two leading 0 bits for about a quarter of all inputs, so if we're trying to build a block which has a hash with two leading 0 bits we can expect to need to try four different Ns before we find one which works. You can see how this gets hard very quickly! As of October 2018 the Bitcoin network is trying 55x10^18 values of N every second but only finds a block every 10 minutes.
 
-Given our assumptions about H, the best strategy for creating a valid block is
+The best strategy for creating a valid block is
 ```
 while MINING:
    PROPOSED BLOCK = list of consistent transactions
    N = 0
    while CURRENT BLOCK is the most recent valid block:
       if H(CURRENT BLOCK, PROPOSED BLOCK, N) small enough:
-         announce (CURRENT BLOCK, PROPOSED BLOCK, N) to network
+         announce (CURRENT BLOCK, PROPOSED BLOCK, N) to network 
       else:
          N = N+1
    update CURRENT BLOCK
