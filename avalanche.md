@@ -29,7 +29,7 @@ Save [one attempt](https://arxiv.org/abs/1311.4805) in 2013 (surprisingly, this 
 
 Avalanche nodes try, for each transaction, to decide whether they should accept the transaction. To be a useful consensus algorithm, a peer should accept the transaction if and only if their peers will also accept the transaction (this property is sometimes called Agreement, sometimes Safety).
 
-Bitcoin nodes achieve this by judging the blocks they see. They have a rule (the heaviest chain wins) for deciding which of two blocks to accept. Because every node follows the same rule nodes can be sure that once everyone has seen all the blocks they'll all accept the same blocks.
+Nodes in the Bitcoin network achieve this by judging the blocks they see: they verify validity of a block (and all its predecessors); in case they are presented with two or more blocks, the longest chain wins. If every node follows the same rule nodes can be sure that once everyone has seen all the blocks they'll all accept the same blocks.
 
 In Avalanche, every node polls their peers randomly. If most of the peers they poll have accepted a transaction, this means that most of the entire network has accepted the transaction, so the polling node decides they'll also accept. Safety is a bit hard to prove for this algorithm, but there turns out to be a threshold where, once enough nodes have decided to accept the transaction, it is inevitable that the rest of the nodes will.  Nodes can even detect that this has happened, and once they do the transaction has been confirmed.
 
