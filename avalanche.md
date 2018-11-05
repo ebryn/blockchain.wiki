@@ -17,7 +17,7 @@ Blockchains solve the [trouble with conflicting transactions](currency#conflicti
 
 - Where Bitcoin provides a total ordering of all transactions (for every pair of transactions you can say which happened first), Snowflake only provides a partial ordering.
 
-- If there are two transactions which attempt to spend the same coins Bitcoin generally (assuming both transactions have high enough fees) accepts one of them. Avalanche might pick one of them but makes no guarantees; conflicting transactions might stay in limbo forever (which they point out could be viewed as a feature: the risk of having funds stuck in limbo is just punishment for the crime of trying to spend money twice).
+- If there are two transactions which attempt to spend the same coins Bitcoin generally accepts one of them. Avalanche might pick one of them but makes no guarantees; conflicting transactions might stay in limbo forever. They argue this is a feature: the risk of having funds stuck in limbo is carried only by those users who act against protocol by publishing conflicting transactions (trying to double spend).
 
 ### Gossip
 
