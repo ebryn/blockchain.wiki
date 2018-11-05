@@ -23,7 +23,7 @@ Blockchains solve the [trouble with conflicting transactions](currency#conflicti
 
 Avalanche is inspired by the world of [gossip protocols](https://en.wikipedia.org/wiki/Gossip_protocol). Gossip protocols are an efficient (message complexity and latency scale sub-linearly with the network) way of propagating information through a network and generally work by having nodes share information by randomly connecting to other nodes. In large data centers, for example, it's a surprisingly difficult problem to reliably know which nodes are currently part of the network. [Gossip protocols](http://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf) have [solved this problem](https://www.serf.io/docs/internals/gossip.html) well.
 
-Save [one attempt](https://arxiv.org/abs/1311.4805) in 2013 (surprisingly, this paper is not referenced by Avalanche) gossip protocols have not been used for consensus. This is in part because they're probabilistic whereas consensus protocols generally try to provide certainty.
+Save [one attempt](https://arxiv.org/abs/1311.4805) in 2013 (surprisingly, this paper is not referenced by Avalanche) gossip protocols have not been used for consensus. This is in part because they're probabilistic whereas consensus protocols try to provide certainty. Bitcoin's existence makes the case that probabilistic consensus can be good enough to run a currency, and Avalanche continues that tradition by using gossip instead of proof of work.
 
 If all other protocols eschew it, why does Avalanche use gossip? One of the key ideas behind Bitcoin is that being 99.99[...] sure you've all agreed is often good enough and much easier to provide than absolute certainty; Avalanche continues that line of thought.
 
