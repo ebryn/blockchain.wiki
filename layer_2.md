@@ -6,7 +6,7 @@ Some scaling solutions seek to create alternatives to the blockchain + proof-of-
 - [Side chaining](side_chaining)
 - [Proof of stake](proof_of_stake)
 
-Another approach is to accept Ethereum for what it is: safe and slow, and to leverage that safety in secondary, scalable, paradigms. Paradigms that fit into this category are often called *Layer 2 solutions*. Examples include
+Other approaches accept the premise of a *safe* and *slow* decentralized blockchain, and seek to leverage Ethereum's safety in more scalable paradigms. Technologies that fit into this category are often called *Layer 2 solutions*; examples include
 - [Plasma](plasma)
 - [State channels](state_channels)
 - ?
