@@ -2,7 +2,7 @@
 
 Blockchains solve the [trouble with conflicting transactions](currency#conflicting-transactions) but they have some challenges with scaling. This observation has spawned a global search to find newer protocols which have Bitcoin's properties but which are capable of higher transaction rates.
 
-[Avalanche](https://ipfs.io/ipfs/QmUy4jh5mGNZvLkjies1RWM4YuvJh5o2FYopNPVYwrRVGV) is one of the results of this search. Like in Bitcoin, Avalanche nodes communicate amongst themselves and decide which transactions they consider valid. Avalanche is different than Bitcoin in some key ways:
+[Avalanche](https://ipfs.io/ipfs/QmUy4jh5mGNZvLkjies1RWM4YuvJh5o2FYopNPVYwrRVGV) is one of the results of this search. Like the Bitcoin protocol, Avalanche nodes communicate amongst themselves and decide which transactions they consider valid. Avalanche differs from Bitcoin in some key ways:
 
 - As explained below, Avalanche assumes a synchronous network, something which does not exist in the real world.
 
