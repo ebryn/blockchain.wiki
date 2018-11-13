@@ -4,20 +4,20 @@ Blockchains solve the [trouble with conflicting transactions](currency#conflicti
 
 [Avalanche](https://ipfs.io/ipfs/QmUy4jh5mGNZvLkjies1RWM4YuvJh5o2FYopNPVYwrRVGV) is one of the results of this search. Like the Bitcoin protocol, Avalanche nodes communicate amongst themselves and decide which transactions they consider valid. Avalanche differs from Bitcoin in some key ways:
 
-- As explained below, Avalanche assumes a synchronous network, something which does not exist in the real world.
+- Avalanche assumes a [synchronous network](avalanche#synchrony), which does not exist in the real world.
 
 - Avalanche requires knowing the set of network participants, nodes cannot arbitrarily leave and join the network like they can in Bitcoin.
 
-- It's not a full system, Avalanche only provides the consensus layer. There's discussion of how the algorithm would survive gradual changes to the set of network participants but no concrete proposal for how it would be done. On the currency side, the paper states:
+- Avalanche is a consensus consensus mechanism, not a fully specific protocol. There's discussion of how the algorithm would survive gradual changes to the set of network participants but no concrete proposal for how it would be done. On the currency side, the paper states:
 
   > Deploying a full cryptocurrency involves bootstrapping, minting, staking,
     unstaking, and inflation control. While we have solutions
     for these issues, their full discussion is beyond the scope
     of this paper. (page 13)
 
-- Where Bitcoin provides a total ordering of all transactions (for every pair of transactions you can say which happened first), Snowflake only provides a partial ordering.
+- Where Bitcoin provides a total ordering of all transactions (for every pair of transactions you can say which happened first), Avalanche only provides a partial ordering.
 
-- If there are two transactions which attempt to spend the same coins Bitcoin generally accepts one of them. Avalanche might pick one of them but makes no guarantees; conflicting transactions might stay in limbo forever. They argue this is a feature: the risk of having funds stuck in limbo is carried only by those users who act against protocol by publishing conflicting transactions (trying to double spend).
+- If there are two transactions which attempt to spend the same coins Bitcoin almost always accepts one of them (and never both). Avalanche *might* pick one of them but makes no guarantees: conflicting transactions might stay in limbo forever. Avalanche's white paper describes this as a feature: the risk of having funds stuck in limbo is carried only by those users who act against protocol by publishing conflicting transactions (trying to double spend).
 
 ### Gossip
 
