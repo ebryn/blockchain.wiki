@@ -14,6 +14,23 @@ State channels implement the description above by initializing a smart contract 
 - is initialized with contract code that instructs it to replace `(CURRENT STATE DEPOSIT, nonce)` when it receives `(POTENTIAL NEW STATE, new state's nonce)` if:
     - `(POTENTIAL NEW STATE, new state's nonce)` is signed by (an appropriate collection of) the participants
     - `new state's nonce > nonce`
+- is initialized with contract code that instructs it to behave in certain ways in response to its state deposit. In the example of Zuri and Yomna's poker game, if the contract receives a state update that indicates that Yomna has won some of Zuri's money, the contract may reflect that change by issuing a payout to Yomna.
 
-As participants update, share, and sign new state, they also keep track of how new the state is by attach an extra number, also called a *nonce*, to the state: the initial deposit has 0 nonce, the first update will have  nonce 1, and as participants sign these updates, they are acknowledging both that the state update and the 
+As participants update, share, and sign new state, they also keep track of how new the state is by incrementing the state's nonce: the initial deposit has 0 nonce, the first update will have nonce 1, and as participants sign these updates, they are acknowledging both that the state update and the nonce update are valid.
 
+## Safety, liveness, and the timeout period
+
+While the nonce can safeguard against the contract accepting state updates that occurred before its current update, what stops a malicious user from submitting state that is newer than the state deposit, but older than the current state in the channel? (Example.)
+
+The answer is nothing. In order to prevent a user from withdrawing funds (or otherwise acting on-chain) with old state, State Channel contracts also include a *time out* period between accepting new state and acting on that new state. This means that if newer, but still old, state is accepted by the contract, the other users will have time to recognize what's happening and can submit their newer state before any consequences are implemented on-chain.
+
+This means that in order for State Channels to remain *safe*, participants must constantly monitor updates to the blockchain contract, and in particular, they must maintain fairly regular internet access; users must be *live* in order to remain *safe*. 
+
+
+## Griefing
+
+### Examples
+
+## Scaling
+
+Since state channels move interaction off-chain, the only blockchain fees (in time and gas) that are incurred are in the initialization of the channel and in its dissolution. Once the channel exists, and until the participants want to withdraw (e.g. withdraw your poker winnings to pay rent) or resolve a dispute, operating on it is as quick as passing messages.
