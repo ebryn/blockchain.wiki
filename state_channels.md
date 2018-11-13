@@ -30,7 +30,7 @@ The time-out mechanism provides **safety**, but it does so by assuming **livenes
 
 What if Yomna, realizing she is going to lose the poker game, just stops playing? Can she hold Zuri's money hostage? This behavior is called *unavailability griefing*, and state channel contracts must manage this possibility, as well as its identical twin: that Yomna actually lost her internet connection.
 
-Many strategies exist for mitigating griefing, but one simple one is to have the state channel contract contain protocol for what happens if state is unavailable for too long. 
+Many strategies exist for mitigating griefing, but one simple one is to have the state channel contract contain protocol for what happens if state is unavailable for too long. This mitigates the risk of griefing, but the possibility still exists: the time-out period for declaring someone unavailable, and the time-out period for exiting the state channel can be a risk to the user.
 
 ## Scaling
 
