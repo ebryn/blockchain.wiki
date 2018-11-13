@@ -20,16 +20,17 @@ As participants update, share, and sign new state, they also keep track of how n
 
 ## Safety, liveness, and the timeout period
 
-While the nonce can safeguard against the contract accepting state updates that occurred before its current update, what stops a malicious user from submitting state that is newer than the state deposit, but older than the current state in the channel? (Example.)
+While the nonce can safeguard against the contract accepting state updates that occurred before its current update, what stops a malicious user from submitting state that is newer than the state deposit, but older than the most recent state in the channel? 
 
-The answer is nothing. In order to prevent a user from withdrawing funds (or otherwise acting on-chain) with old state, State Channel contracts also include a *time out* period between accepting new state and acting on that new state. This means that if newer, but still old, state is accepted by the contract, the other users will have time to recognize what's happening and can submit their newer state before any consequences are implemented on-chain.
+The answer is nothing. In order to prevent a user from using **stale state**, State Channel contracts also include a *time out* period between accepting new state and acting on that new state. This means that if newer, but still old, state is accepted by the contract, other users will have time to submit their newer state before any consequences are implemented on-chain.
 
-This means that in order for State Channels to remain *safe*, participants must constantly monitor updates to the blockchain contract, and in particular, they must maintain fairly regular internet access; users must be *live* in order to remain *safe*. 
-
+The time-out mechanism provides **safety**, but it does so by assuming **liveness**: participants must constantly monitor updates to the blockchain contract, and in particular, they must maintain fairly regular internet access. While liveness can never be guaranteed, marketplace solutions already exist: third-parties who act as "on-chain state monitors" for a fee. 
 
 ## Griefing
 
-### Examples
+What if Yomna, realizing she is going to lose the poker game, just stops playing? Can she hold Zuri's money hostage? This behavior is called *unavailability griefing*, and state channel contracts must manage this possibility, as well as its identical twin: that Yomna actually lost her internet connection.
+
+Many strategies exist for mitigating griefing, but one simple one is to have the state channel contract contain protocol for what happens if state is unavailable for too long. 
 
 ## Scaling
 
