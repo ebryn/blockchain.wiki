@@ -34,4 +34,4 @@ Many strategies exist for mitigating griefing, but one simple one is to have the
 
 ## Scaling
 
-Since state channels move interaction off-chain, the only blockchain fees (in time and gas) that are incurred are in the initialization of the channel and in its dissolution. Once the channel exists, and until the participants want to withdraw (e.g. withdraw your poker winnings to pay rent) or resolve a dispute, operating on it is as quick as passing messages.
+Since state channels move interaction off-chain, the only blockchain fees (in time and gas) that are incurred are in the initialization of the channel and in its on-chain resolutions. Once the channel exists, and until the participants want to act on-chain (e.g. withdraw your poker winnings to pay rent), operating on it is as quick as passing messages.
