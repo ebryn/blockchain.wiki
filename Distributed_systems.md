@@ -2,7 +2,7 @@ A _distributed system_ is a collection of [finite state machines](https://en.wik
 
 Examples that fit this description include: 
 * networks of computers 
-* [physical currency](economy)
+* an economy managed by currency
 * the CPU in a single computer
 * human brain
 * [ant colony](ant_colony)
